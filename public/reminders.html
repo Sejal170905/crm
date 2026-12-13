@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reminders | LeadFlow CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="dashboard-layout reminders-page">
+
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-logo">LF</span>
+    <span>LeadFlow CRM</span>
+  </div>
+
+  <p class="sidebar-label">WORKSPACE</p>
+
+  <nav>
+    <a href="/dashboard.html">▦ Dashboard</a>
+    <a href="/analytics.html">▤ Analytics</a>
+    <a href="/add-client.html">＋ Add Client</a>
+    <a href="/leads.html">♙ All Leads</a>
+
+    <a href="/reminders.html" class="reminder-nav-link active">
+      <span>♧ Follow-up Reminders</span>
+      <span id="reminderBadge" class="notification-badge">0</span>
+    </a>
+
+    <a href="/activity.html">◷ Activity Timeline</a>
+    <a href="/settings.html">⚙ Settings</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <button type="button" id="themeToggle" class="theme-toggle">
+  <span id="themeIcon">☾</span>
+  <span id="themeText">Dark Mode</span>
+</button>
+    <div class="sidebar-user">
+      <div>
+<strong id="sidebarAdminName">Administrator</strong>        <small>CRM Manager</small>
+      </div>
+    </div>
+
+    <button type="button" id="logoutBtn" class="logout-btn">
+      ↪ Logout
+    </button>
+  </div>
+</aside>
+
+    <main class="main-content">
+
+      <header class="page-header">
+        <h1>Reminders</h1>
+        <p>Manage your upcoming client follow-ups.</p>
+      </header>
+
+      <section class="reminder-summary">
+        <div class="reminder-card">
+          <h3>Upcoming</h3>
+          <h2 id="upcomingCount">0</h2>
+        </div>
+
+        <div class="reminder-card">
+          <h3>Overdue</h3>
+          <h2 id="overdueCount">0</h2>
+        </div>
+      </section>
+<section class="reminders-container">
+  <h2>Follow-up Schedule</h2>
+
+  <div class="reminders-toolbar">
+    <input
+      type="text"
+      id="reminderSearch"
+      placeholder="Search clients..."
+    />
+
+    <select id="reminderFilter">
+      <option value="all">All Reminders</option>
+      <option value="upcoming">Upcoming</option>
+      <option value="overdue">Overdue</option>
+    </select>
+
+    <button type="button" id="refreshReminders">
+      ↻ Refresh
+    </button>
+  </div>
+
+  <div id="remindersList">
+    Loading reminders...
+  </div>
+</section>
+
+    </main>
+  </div>
+<script src="/theme.js"></script>
+<script src="/reminders.js"></script>
+</body>
+</html>

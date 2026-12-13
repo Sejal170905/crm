@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Database Management | LeadFlow CRM</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">LF</span>
+      <span>LeadFlow CRM</span>
+    </div>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+      <a href="/dashboard.html">▦ Dashboard</a>
+      <a href="/analytics.html">▤ Analytics</a>
+      <a href="/add-client.html">＋ Add Client</a>
+      <a href="/leads.html">♙ All Leads</a>
+      <a href="/reminders.html">♧ Follow-up Reminders</a>
+      <a href="/activity.html">◷ Activity Timeline</a>
+      <a href="/settings.html">⚙ Settings</a>
+      <a href="/database.html" class="active">▤ Database Management</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button type="button" id="themeToggle" class="theme-toggle">
+        <span id="themeIcon">☾</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+
+      <div class="sidebar-user">
+        <div>
+          <strong id="sidebarAdminName">Administrator</strong>
+          <small>CRM Manager</small>
+        </div>
+      </div>
+
+      <button type="button" id="logoutBtn" class="logout-btn">
+        ↪ Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="welcome-label">SYSTEM CONTROL</p>
+        <h1>Database Management</h1>
+        <p>View and export your CRM records.</p>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <p>Total Clients</p>
+        <h2 id="databaseTotalLeads">0</h2>
+        <span>Saved client records</span>
+      </div>
+
+      <div class="stat-card">
+        <p>Admin Account</p>
+       <h2 id="databaseAdminName">--</h2>
+<p id="databaseAdminEmail">Email: --</p>
+<p id="databaseAdminPhone">Phone: --</p>
+<span>Current administrator</span>
+      </div>
+    </section>
+
+    <section class="add-client-card">
+      <div class="section-header">
+        <div>
+          <h2>Database Actions</h2>
+          <p>Export a copy of your client information.</p>
+        </div>
+      </div>
+<button id="exportDatabaseBtn" class="add-client-submit" type="button">
+  Export Clients CSV
+</button>
+
+<button id="backupDatabaseBtn" class="add-client-submit" type="button">
+  Download Full Database Backup
+</button>
+
+      <p id="databaseMessage" class="add-client-message"></p>
+    </section>
+
+    <section class="add-client-card">
+      <div class="section-header">
+        <div>
+          <h2>Saved Client Records</h2>
+          <p>Your CRM database records.</p>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Client Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="databaseLeadsTable">
+            <tr>
+              <td colspan="5">Loading records...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script src="/theme.js"></script>
+<script src="/database.js"></script>
+
+</body>
+</html>

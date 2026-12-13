@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings | LeadFlow CRM</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">LF</span>
+      <span>LeadFlow CRM</span>
+    </div>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+      <a href="/dashboard.html">▦ Dashboard</a>
+      <a href="/analytics.html">▤ Analytics</a>
+      <a href="/add-client.html">＋ Add Client</a>
+      <a href="/leads.html">♙ All Leads</a>
+      <a href="/reminders.html">♧ Follow-up Reminders</a>
+      <a href="/activity.html">◷ Activity Timeline</a>
+      <a href="/settings.html" class="active">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+
+      <button type="button" id="themeToggle" class="theme-toggle">
+        <span id="themeIcon">☾</span>
+        <span id="themeText">Dark Mode</span>
+      </button>
+
+      <div class="sidebar-user">
+        <div>
+          <strong id="sidebarAdminName">Administrator</strong>
+          <small>CRM Manager</small>
+        </div>
+      </div>
+
+      <button type="button" id="logoutBtn" class="logout-btn">
+        ↪ Logout
+      </button>
+
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="welcome-label">ACCOUNT PREFERENCES</p>
+        <h1>Settings</h1>
+        <p>Manage your administrator account and security.</p>
+      </div>
+    </header>
+
+    <section class="add-client-card">
+
+      <div class="section-header">
+        <div>
+          <h2>Profile Information</h2>
+          <p>Update your administrator details.</p>
+        </div>
+      </div>
+
+      <form id="profileForm">
+
+        <div class="form-field">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" required>
+        </div>
+
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input type="text" id="username" required>
+        </div>
+
+        <div class="form-field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email">
+        </div>
+
+        <div class="form-field">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone">
+        </div>
+
+        <button type="submit" class="add-client-submit">
+          Save Profile
+        </button>
+
+        <p id="profileMessage" class="add-client-message"></p>
+
+      </form>
+
+    </section>
+
+    <section class="add-client-card">
+
+      <div class="section-header">
+        <div>
+          <h2>Change Password</h2>
+          <p>Keep your administrator account secure.</p>
+        </div>
+      </div>
+
+      <form id="passwordForm">
+
+        <div class="form-field">
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" required>
+        </div>
+
+        <div class="form-field">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" minlength="8" required>
+        </div>
+
+        <div class="form-field">
+          <label for="confirmPassword">Confirm New Password</label>
+          <input type="password" id="confirmPassword" minlength="8" required>
+        </div>
+
+        <button type="submit" class="add-client-submit">
+          Update Password
+        </button>
+
+        <p id="passwordMessage" class="add-client-message"></p>
+
+      </form>
+
+    </section>
+
+  </main>
+
+</div>
+
+<script src="/theme.js"></script>
+<script src="/settings.js"></script>
+
+</body>
+</html>

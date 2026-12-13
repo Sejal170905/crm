@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Client | LeadFlow CRM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="dashboard-body">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-logo">LF</span>
+        <span>LeadFlow CRM</span>
+      </div>
+
+      <p class="sidebar-label">WORKSPACE</p>
+
+      <nav>
+        <a href="/dashboard.html">▦ Dashboard</a>
+        <a href="/analytics.html">▤ Analytics</a>
+        <a href="/add-client.html" class="active">＋ Add Client</a>
+        <a href="/leads.html">♙ All Leads</a>
+        <a href="/reminders.html">♧ Follow-up Reminders</a>
+        <a href="/activity.html">◷ Activity Timeline</a>
+        <a href="/settings.html">⚙ Settings</a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button type="button" id="themeToggle" class="theme-toggle">
+  <span id="themeIcon">☾</span>
+  <span id="themeText">Dark Mode</span>
+</button>
+        <div class="sidebar-user">
+          <div>
+<strong id="sidebarAdminName">Administrator</strong>            <small>CRM Manager</small>
+          </div>
+        </div>
+
+        <button type="button" id="logoutBtn" class="logout-btn">
+          ↪ Logout
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Add New Client</h1>
+          <p>Create a new client profile and manage your leads.</p>
+        </div>
+      </header>
+
+      <section class="add-client-layout">
+        <div class="add-client-intro">
+          <span class="form-eyebrow">CLIENT MANAGEMENT</span>
+          <h2>Build better<br />client relationships.</h2>
+          <p>
+            Add your client details below to keep all your important leads
+            organized in one place.
+          </p>
+
+          <div class="intro-detail">
+            <span class="intro-icon">✓</span>
+            <span>Organized client records</span>
+          </div>
+
+          <div class="intro-detail">
+            <span class="intro-icon">✓</span>
+            <span>Easy lead management</span>
+          </div>
+
+          <div class="intro-detail">
+            <span class="intro-icon">✓</span>
+            <span>Better follow-up tracking</span>
+          </div>
+        </div>
+
+        <div class="add-client-card">
+          <div class="form-card-heading">
+            <div>
+              <span class="form-eyebrow">NEW RECORD</span>
+              <h2>Client Information</h2>
+              <p>Enter the details to register a new client.</p>
+            </div>
+            <div class="form-heading-icon">＋</div>
+          </div>
+
+          <form id="addClientForm">
+            <div class="form-field">
+              <label for="clientName">Full Name</label>
+              <input
+                type="text"
+                id="clientName"
+                placeholder="e.g. Rahul Sharma"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="clientEmail">Email Address</label>
+              <input
+                type="email"
+                id="clientEmail"
+                placeholder="e.g. rahul@email.com"
+                required
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="clientPhone">Phone Number</label>
+              <input
+                type="tel"
+                id="clientPhone"
+                placeholder="Enter phone number"
+                required
+              />
+            </div>
+
+            <div class="form-note">
+              <span>ⓘ</span>
+              Client details will be saved in your CRM database.
+            </div>
+
+            <button type="submit" id="addClientBtn" class="add-client-submit">
+              <span>Add Client</span>
+              <span>→</span>
+            </button>
+
+            <p id="addClientMessage" class="add-client-message"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="/theme.js"></script>
+    <script src="/add-client.js"></script>
+  </body>
+</html>

@@ -1,0 +1,153 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Leads | LeadFlow CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">LF</span>
+      <span>LeadFlow CRM</span>
+    </div>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+      <a href="/dashboard.html">▦ Dashboard</a>
+      <a href="/analytics.html">▤ Analytics</a>
+      <a href="/add-client.html">＋ Add Client</a>
+      <a href="/leads.html" class="active">♙ All Leads</a>
+      <a href="/reminders.html">♧ Follow-up Reminders</a>
+      <a href="/activity.html">◷ Activity Timeline</a>
+      <a href="/settings.html">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button type="button" id="themeToggle" class="theme-toggle">
+  <span id="themeIcon">☾</span>
+  <span id="themeText">Dark Mode</span>
+</button>
+      <div class="sidebar-user">
+        <div>
+<strong id="sidebarAdminName">Administrator</strong>          <small>CRM Manager</small>
+        </div>
+      </div>
+
+      <button type="button" id="logoutBtn" class="logout-btn">
+        ↪ Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <h1>All Leads</h1>
+        <p>Manage, track and organize all your clients.</p>
+      </div>
+
+      <button id="exportLeadsBtn" class="add-client-submit">
+        Export CSV
+      </button>
+    </header>
+
+    <section class="dashboard-section">
+
+      <div class="leads-toolbar">
+
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="Search by name, email or phone..."
+        >
+
+        <select id="filterStatus">
+          <option value="all">All Statuses</option>
+          <option value="new">New</option>
+          <option value="contacted">Contacted</option>
+          <option value="converted">Converted</option>
+        </select>
+
+        <select id="filterSource">
+          <option value="all">All Sources</option>
+          <option value="Website">Website</option>
+          <option value="Contact Form">Contact Form</option>
+          <option value="Referral">Referral</option>
+          <option value="Social Media">Social Media</option>
+        </select>
+
+        <button id="clearFiltersBtn" type="button">
+          Clear Filters
+        </button>
+
+        <button id="refreshBtn" type="button">
+          Refresh
+        </button>
+
+      </div>
+
+      <p id="errorMessage"></p>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Client Details</th>
+              <th>Phone</th>
+              <th>Source</th>
+              <th>Status</th>
+              <th>Follow-up Notes</th>
+              <th>Date</th>
+              <th>Follow-up Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="leadsTable">
+            <tr>
+              <td colspan="8">Loading leads...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- CLIENT PROFILE MODAL -->
+
+  <div id="clientModal" class="modal" hidden>
+    <div class="modal-content">
+
+      <button id="closeClientModal" type="button">×</button>
+
+      <div id="modalAvatar" class="modal-avatar">C</div>
+
+      <h2 id="modalClientName">Client Name</h2>
+      <p id="modalClientEmail"></p>
+      <p id="modalClientPhone"></p>
+
+      <hr>
+
+      <p><strong>Source:</strong> <span id="modalClientSource"></span></p>
+      <p><strong>Status:</strong> <span id="modalClientStatus"></span></p>
+      <p><strong>Created:</strong> <span id="modalCreatedDate"></span></p>
+      <p><strong>Follow-up:</strong> <span id="modalFollowUpDate"></span></p>
+
+      <h3>Notes</h3>
+      <p id="modalClientNotes"></p>
+
+    </div>
+  </div>
+<script src="/theme.js"></script>
+<script src="/leads.js"></script></body>
+</html>

@@ -1,0 +1,272 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>Dashboard | LeadFlow CRM</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">LF</span>
+      <span>LeadFlow CRM</span>
+    </div>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+      <a href="/dashboard.html" class="active">▦ Dashboard</a>
+      <a href="/analytics.html">▤ Analytics</a>
+      <a href="/add-client.html">＋ Add Client</a>
+      <a href="/leads.html">♙ All Leads</a>
+      <a href="/reminders.html" class="reminder-nav-link">
+        <span>♧ Follow-up Reminders</span>
+        <span id="reminderBadge" class="notification-badge">0</span>
+      </a>
+      <a href="/activity.html">◷ Activity Timeline</a>
+      <a href="/settings.html">⚙ Settings</a>
+    </nav>
+
+    
+<div class="sidebar-bottom">
+  <button type="button" id="themeToggle" class="theme-toggle">
+    <span id="themeIcon">☾</span>
+    <span id="themeText">Dark Mode</span>
+  </button>
+
+  <div class="sidebar-user">
+    <div>
+      <strong id="sidebarAdminName">Administrator</strong>
+      <small>CRM Manager</small>
+    </div>
+  </div>
+
+  <button type="button" id="logoutBtn" class="logout-btn">
+    ↪ Logout
+  </button>
+</div>
+
+
+  </aside>
+
+  <main class="main-content">
+
+    <header class="dashboard-header">
+      <div>
+        <p class="welcome-label">WELCOME BACK</p>
+        <h1>Dashboard</h1>
+        <p>Here's a quick overview of your business.</p>
+      </div>
+
+      <div class="admin-profile">
+  <span class="profile-icon" id="topProfileIcon">A</span>
+  <span id="topProfileName">Administrator</span>
+</div>
+    </header>
+
+    <section id="overview" class="dashboard-overview">
+      <div class="section-header">
+        <div>
+          <h2>Overview</h2>
+          <p>Your business at a glance.</p>
+        </div>
+        <a href="/analytics.html" class="dashboard-text-link">
+          View Analytics →
+        </a>
+      </div>
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <p>Total Leads</p>
+          <h2 id="totalLeads">0</h2>
+          <div class="growth-indicator">
+            <span id="totalLeadsGrowth">--</span>
+            <small>vs previous period</small>
+          </div>
+          <span>All incoming leads</span>
+        </div>
+
+        <div class="stat-card">
+          <p>New Leads</p>
+          <h2 id="newLeads">0</h2>
+          <div class="growth-indicator">
+            <span id="newLeadsGrowth">--</span>
+            <small>vs previous period</small>
+          </div>
+          <span>Waiting for contact</span>
+        </div>
+
+        <div class="stat-card">
+          <p>Contacted</p>
+          <h2 id="contactedLeads">0</h2>
+          <div class="growth-indicator">
+            <span id="contactedLeadsGrowth">--</span>
+            <small>vs previous period</small>
+          </div>
+          <span>Follow-up in progress</span>
+        </div>
+
+        <div class="stat-card">
+          <p>Converted</p>
+          <h2 id="convertedLeads">0</h2>
+          <div class="growth-indicator">
+            <span id="convertedLeadsGrowth">--</span>
+            <small>vs previous period</small>
+          </div>
+          <span>Successful clients</span>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="dashboard-quick-actions">
+      <div>
+        <h2>Quick Actions</h2>
+        <p>Manage your clients easily.</p>
+      </div>
+
+      <div class="quick-action-list">
+        <a href="/add-client.html" class="quick-action">
+          <span>＋</span>
+          <strong>Add Client</strong>
+          <small>Create a new lead</small>
+        </a>
+
+        <a href="/leads.html" class="quick-action">
+          <span>♙</span>
+          <strong>View Leads</strong>
+          <small>Manage your clients</small>
+        </a>
+
+        <a href="/reminders.html" class="quick-action">
+          <span>♧</span>
+          <strong>Reminders</strong>
+          <small>Check follow-ups</small>
+        </a>
+      </div>
+    </section>
+
+    <section class="dashboard-bottom-grid">
+
+      <div class="dashboard-mini-card">
+        <div class="section-header">
+          <div>
+            <h2>Follow-up Reminders</h2>
+            <p>Keep track of upcoming tasks.</p>
+          </div>
+          <a href="/reminders.html" class="dashboard-text-link">View all →</a>
+        </div>
+
+        <div class="reminder-summary">
+          <div>
+            <span>Overdue</span>
+            <strong id="overdueReminders">0</strong>
+          </div>
+          <div>
+            <span>Today</span>
+            <strong id="todayReminders">0</strong>
+          </div>
+          <div>
+            <span>Upcoming</span>
+            <strong id="upcomingReminders">0</strong>
+          </div>
+        </div>
+
+        <div id="reminderList" class="dashboard-preview-list">
+          Loading reminders...
+        </div>
+
+        <button type="button" id="enableNotificationsBtn" class="refresh-btn">
+          🔔 Enable Notifications
+        </button>
+      </div>
+
+      <div class="dashboard-mini-card">
+        <div class="section-header">
+          <div>
+            <h2>Recent Activity</h2>
+            <p>Your latest CRM updates.</p>
+          </div>
+          <a href="/activity.html" class="dashboard-text-link">View all →</a>
+        </div>
+
+        <div id="activityList" class="dashboard-preview-list">
+          Loading activities...
+        </div>
+
+        <button type="button" id="refreshActivities" class="refresh-btn">
+          ↻ Refresh
+        </button>
+      </div>
+
+    </section>
+
+    <footer class="dashboard-footer">
+      <strong>LeadFlow CRM</strong>
+      <span>© 2026 | Client Management System</span>
+    </footer>
+
+  </main>
+
+  <!-- Hidden compatibility elements for existing dashboard.js -->
+  <div hidden>
+    <span id="conversionRate">0%</span>
+    <span id="activeLeads">0</span>
+
+    <canvas id="leadChart"></canvas>
+    <canvas id="sourceChart"></canvas>
+
+    <span id="funnelNew">0</span>
+    <span id="funnelContacted">0</span>
+    <span id="funnelConverted">0</span>
+
+    <form id="addClientForm">
+      <input id="clientName" />
+      <input id="clientEmail" />
+      <input id="clientPhone" />
+      <button id="addClientBtn" type="submit">Add</button>
+      <p id="addClientMessage"></p>
+    </form>
+
+    <button id="exportLeadsBtn" type="button">Export</button>
+    <button id="refreshBtn" type="button">Refresh</button>
+
+    <input id="searchInput" />
+    <select id="filterStatus"><option value="all">All</option></select>
+    <select id="filterSource"><option value="all">All</option></select>
+    <button id="clearFiltersBtn" type="button">Clear</button>
+
+    <div id="errorMessage"></div>
+
+    <table>
+      <tbody id="leadsTable"></tbody>
+    </table>
+  </div>
+
+  <div id="clientModal" class="client-modal" hidden>
+    <div class="client-modal-content">
+      <button type="button" id="closeClientModal">×</button>
+      <div id="modalAvatar">C</div>
+      <h2 id="modalClientName">Client</h2>
+      <p id="modalClientEmail"></p>
+      <span id="modalClientPhone"></span>
+      <span id="modalClientSource"></span>
+      <span id="modalClientStatus"></span>
+      <span id="modalCreatedDate"></span>
+      <span id="modalFollowUpDate"></span>
+      <p id="modalClientNotes"></p>
+    </div>
+  </div>
+
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/theme.js"></script>
+<script src="/dashboard.js?v=3"></script>
+
+</body>
+</html>

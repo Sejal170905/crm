@@ -1,0 +1,2584 @@
+/* =========================================
+   LEADFLOW CRM - COMPLETE DESIGN SYSTEM
+   Monochrome | Clean | Modern | Responsive
+========================================= */
+
+/* =========================================
+   1. ROOT VARIABLES & GLOBAL STYLES
+========================================= */
+
+:root {
+  --black: #171717;
+  --dark: #222222;
+  --grey: #666666;
+  --muted: #929292;
+  --border: #e8e8e8;
+  --light: #f5f5f5;
+  --white: #ffffff;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+  --radius: 13px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--light);
+  color: var(--black);
+  line-height: 1.5;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #777;
+  outline-offset: 3px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================
+   2. LOGIN PAGE
+========================================= */
+
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: #eeeeee;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+  padding: 42px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.login-logo {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 28px;
+  border-radius: 12px;
+  background: var(--black);
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.login-container h1 {
+  margin-bottom: 9px;
+  font-size: 29px;
+  letter-spacing: -0.8px;
+}
+
+.login-container > p {
+  margin-bottom: 30px;
+  color: var(--grey);
+  font-size: 14px;
+}
+
+.login-container label {
+  display: block;
+  margin: 19px 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafafa;
+  outline: none;
+}
+
+.login-container input:focus {
+  border-color: var(--black);
+  background: white;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  border: none;
+  border-radius: 8px;
+  background: var(--black);
+  color: white;
+  font-weight: 700;
+}
+
+.login-container button:hover {
+  background: #3b3b3b;
+  transform: translateY(-1px);
+}
+
+#message {
+  margin-top: 15px;
+  color: #444;
+  font-size: 13px;
+}
+
+.login-footer {
+  margin-top: 30px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 12px;
+}
+
+/* =========================================
+   3. MAIN APPLICATION LAYOUT
+========================================= */
+
+.dashboard-body {
+  display: flex;
+  min-height: 100vh;
+  background: #f6f6f7;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  width: 245px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  background: #171717;
+  color: #ffffff;
+  border-right: 1px solid #292929;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: #555 transparent;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  width: calc(100% - 245px);
+  margin-left: 245px;
+  padding: 32px 36px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* =========================================
+   4. SIDEBAR BRAND
+========================================= */
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 36px;
+  padding: 0 8px;
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.brand-logo {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 11px;
+  background: #ffffff;
+  color: #171717;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.sidebar-label {
+  margin: 0 0 16px 12px;
+  color: #777777;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* =========================================
+   5. SIDEBAR NAVIGATION
+========================================= */
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.sidebar nav a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: #a8a8a8;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.sidebar nav a:hover {
+  background: #292929;
+  border-color: #383838;
+  color: #ffffff;
+  transform: none;
+}
+
+.sidebar nav a.active {
+  background: #333333;
+  border-color: #484848;
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 #ffffff;
+}
+
+.notification-badge {
+  min-width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #171717;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* =========================================
+   6. SIDEBAR BOTTOM
+========================================= */
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 1px solid #303030;
+}
+
+.sidebar-user {
+  padding: 12px;
+  border-radius: 10px;
+  background: #222222;
+}
+
+.sidebar-user strong {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.sidebar-user small {
+  display: block;
+  margin-top: 5px;
+  color: #999999;
+  font-size: 11px;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #393939;
+  border-radius: 10px;
+  background: #202020;
+  color: #c5c5c5;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* THEME TOGGLE */
+
+.theme-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #393939;
+  border-radius: 10px;
+  background: #202020;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: #303030;
+  border-color: #555555;
+}
+
+.theme-toggle span:first-child {
+  font-size: 17px;
+}
+
+.logout-btn:hover {
+  background: #303030;
+  border-color: #555555;
+  color: #ffffff;
+}
+
+/* =========================================
+   7. COMMON PAGE HEADERS
+========================================= */
+
+.dashboard-header,
+.topbar,
+.analytics-header {
+  margin-bottom: 30px;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.dashboard-header h1,
+.topbar h1,
+.analytics-header h1 {
+  margin: 5px 0 7px;
+  color: #171717;
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.dashboard-header p,
+.topbar p,
+.analytics-header p {
+  color: #888;
+  font-size: 13px;
+}
+
+.welcome-label {
+  color: #888;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+}
+
+.admin-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 13px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: white;
+  color: #333;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.profile-icon {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #171717;
+  color: white;
+  font-weight: 800;
+}
+
+/* =========================================
+   8. SECTION HEADINGS
+========================================= */
+
+.section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.section-header h2 {
+  margin-bottom: 5px;
+  color: #222;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.section-header p {
+  color: #999;
+  font-size: 12px;
+}
+
+.dashboard-text-link {
+  color: #333;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dashboard-text-link:hover {
+  color: #888;
+}
+
+/* =========================================
+   9. DASHBOARD STATISTICS
+========================================= */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  margin-bottom: 28px;
+}
+
+.stat-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #eaeaea;
+  border-radius: var(--radius);
+  background: white;
+  box-shadow: var(--shadow);
+  transition: 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card p {
+  margin-bottom: 11px;
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stat-card h2 {
+  margin: 0 0 9px;
+  color: #171717;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.stat-card > span {
+  display: block;
+  margin-top: 8px;
+  color: #999;
+  font-size: 11px;
+}
+
+.growth-indicator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  font-size: 11px;
+}
+
+.growth-indicator span {
+  padding: 4px 8px;
+  border-radius: 20px;
+  background: #eee;
+  color: #444;
+  font-weight: 750;
+}
+
+.growth-indicator small {
+  color: #999;
+  font-size: 10px;
+}
+
+.growth-indicator .positive {
+  background: #e7f3eb;
+  color: #256b45;
+}
+
+.growth-indicator .negative {
+  background: #f8eaea;
+  color: #a33a3a;
+}
+
+.growth-indicator .neutral {
+  background: #eee;
+  color: #666;
+}
+
+/* =========================================
+   10. DASHBOARD QUICK ACTIONS
+========================================= */
+
+.dashboard-quick-actions {
+  margin-bottom: 28px;
+}
+
+.quick-action-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quick-action {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 3px 12px;
+  padding: 16px;
+  border: 1px solid #eaeaea;
+  border-radius: 12px;
+  background: white;
+  color: #222;
+  text-decoration: none;
+  transition: 0.2s ease;
+}
+
+.quick-action:hover {
+  border-color: #aaa;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.quick-action > span {
+  grid-row: span 2;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #f1f1f1;
+  font-size: 18px;
+}
+
+.quick-action strong {
+  font-size: 12px;
+}
+
+.quick-action small {
+  color: #888;
+  font-size: 10px;
+}
+
+/* =========================================
+   11. DASHBOARD REMINDERS AND ACTIVITY
+========================================= */
+
+.dashboard-bottom-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 17px;
+  align-items: start;
+}
+
+.dashboard-mini-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #eaeaea;
+  border-radius: 13px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.dashboard-mini-card .section-header {
+  align-items: flex-start;
+}
+
+.reminder-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+  margin: 17px 0;
+}
+
+.reminder-summary > div {
+  padding: 12px 9px;
+  border-radius: 9px;
+  background: #f6f6f6;
+}
+
+.reminder-summary span {
+  display: block;
+  margin-bottom: 6px;
+  color: #888;
+  font-size: 10px;
+}
+
+.reminder-summary strong {
+  font-size: 19px;
+}
+
+#reminderList,
+#activityList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+#reminderList > *,
+#activityList > * {
+  padding: 12px 5px;
+  border-bottom: 1px solid #eee;
+}
+
+#reminderList > *:last-child,
+#activityList > *:last-child {
+  border-bottom: none;
+}
+
+.dashboard-preview-list {
+  max-height: 190px;
+  overflow-y: auto;
+  margin: 12px 0;
+  color: #555;
+  font-size: 12px;
+}
+
+.dashboard-preview-list:empty {
+  display: none;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #e8e8e8;
+  border-radius: 9px;
+  background: #f8f8f8;
+}
+
+.reminder-item strong {
+  color: #222;
+}
+
+.reminder-item p {
+  margin-top: 4px;
+  color: #888;
+  font-size: 12px;
+}
+
+.reminder-tag {
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #e8e8e8;
+  color: #333;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.reminder-overdue {
+  border-left: 4px solid #555;
+}
+
+/* =========================================
+   12. RECENT ACTIVITY TIMELINE
+========================================= */
+
+#activityList {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 10px 12px 18px;
+  gap: 0;
+  overflow: hidden;
+}
+
+.activity-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 10px 24px 0;
+  border-left: 2px solid #dedede;
+  border-radius: 0;
+}
+
+.activity-item:last-child {
+  border-left-color: transparent;
+  padding-bottom: 8px;
+}
+
+.activity-icon {
+  position: relative;
+  top: 0;
+  left: -17px;
+  margin-right: -17px;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 4px solid #ffffff;
+  border-radius: 50%;
+  background: #171717;
+  color: #ffffff;
+  font-size: 14px;
+  line-height: 1;
+  z-index: 2;
+  box-sizing: border-box;
+}
+
+.activity-item > div {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+}
+
+.activity-item h4 {
+  margin: 3px 0 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #222;
+}
+
+.activity-item p {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: #777;
+  overflow-wrap: anywhere;
+}
+
+.activity-item small {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  color: #999;
+}
+
+/* =========================================
+   13. COMMON CARDS AND SECTIONS
+========================================= */
+
+.leads-section {
+  margin-top: 25px;
+  margin-bottom: 25px;
+  padding: 23px;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+/* =========================================
+   14. SEARCH AND FILTER TOOLBARS
+========================================= */
+
+.toolbar,
+.leads-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin: 20px 0;
+}
+
+.toolbar input,
+.toolbar select,
+.leads-toolbar input,
+.leads-toolbar select {
+  min-height: 42px;
+  padding: 0 13px;
+  border: 1px solid #e2e2e2;
+  border-radius: 8px;
+  background: #fafafa;
+  color: #333;
+  font-size: 12px;
+  outline: none;
+}
+
+.toolbar input,
+.leads-toolbar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.toolbar input:focus,
+.toolbar select:focus,
+.leads-toolbar input:focus,
+.leads-toolbar select:focus {
+  border-color: #555;
+  background: white;
+}
+
+.leads-toolbar {
+  padding: 16px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.leads-toolbar button {
+  min-height: 42px;
+  padding: 0 15px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: white;
+  color: #333;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.leads-toolbar button:hover {
+  border-color: #171717;
+  background: #171717;
+  color: white;
+}
+
+.refresh-btn {
+  padding: 10px 14px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: white;
+  color: #333;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.refresh-btn:hover {
+  border-color: #171717;
+  background: #171717;
+  color: white;
+}
+
+/* =========================================
+   15. TABLES
+========================================= */
+
+.table-wrapper,
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #e9e9e9;
+  border-radius: 11px;
+  background: white;
+}
+
+.table-wrapper table,
+.table-container table,
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table-wrapper table,
+.table-container table {
+  min-width: 1000px;
+}
+
+th {
+  padding: 15px;
+  background: #f5f5f5;
+  color: #777;
+  text-align: left;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td {
+  padding: 14px 15px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+  vertical-align: middle;
+  font-size: 12px;
+}
+
+tbody tr {
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: #fafafa;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+td strong {
+  color: #171717;
+  font-size: 13px;
+}
+
+td small {
+  color: #999;
+  font-size: 10px;
+}
+
+td select,
+td textarea,
+td input {
+  max-width: 145px;
+  padding: 9px;
+  border: 1px solid #dedede;
+  border-radius: 7px;
+  background: white;
+  color: #333;
+  font-size: 11px;
+}
+
+td textarea {
+  display: block;
+  width: 150px;
+  max-width: 150px;
+  min-height: 55px;
+  resize: vertical;
+}
+
+td input[type="date"] {
+  width: 140px;
+}
+
+/* =========================================
+   16. TABLE BUTTONS
+========================================= */
+
+.note-save,
+.edit-btn,
+.table-container td button {
+  margin: 3px 2px;
+  padding: 8px 11px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #303030;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.note-save:hover,
+.edit-btn:hover,
+.table-container td button:hover {
+  background: #555;
+}
+
+.delete-btn {
+  padding: 8px 11px;
+  border: 1px solid #dedede;
+  border-radius: 6px;
+  background: #eee;
+  color: #222;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.delete-btn:hover {
+  background: #d7d7d7;
+}
+
+.delete-btn:disabled,
+.note-save:disabled,
+.edit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   17. STATUS LABELS
+========================================= */
+
+.status-new {
+  background: #f1f1f1;
+  color: #333;
+}
+
+.status-contacted {
+  background: #e5e5e5;
+  color: #555;
+}
+
+.status-converted {
+  background: #d5d5d5;
+  color: #111;
+}
+
+/* =========================================
+   18. ERROR AND FOOTER
+========================================= */
+
+.error-message,
+#errorMessage {
+  margin: 10px 0;
+  color: #b42318;
+  font-size: 12px;
+}
+
+.dashboard-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 30px;
+  padding: 18px 0;
+  border-top: 1px solid #e8e8e8;
+  color: #999;
+  font-size: 10px;
+}
+
+.dashboard-footer strong {
+  color: #333;
+}
+
+/* =========================================
+   19. ANALYTICS PAGE
+========================================= */
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.analytics-card {
+  min-width: 0;
+  padding: 23px;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.analytics-card h2 {
+  margin-bottom: 7px;
+  color: #222;
+  font-size: 16px;
+}
+
+.analytics-card p {
+  margin-bottom: 20px;
+  color: #999;
+  font-size: 12px;
+}
+
+.analytics-card-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.analytics-card-heading h2 {
+  margin: 7px 0;
+}
+
+.card-eyebrow {
+  color: #999;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.analytics-icon {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: #f1f1f1;
+  color: #222;
+  font-size: 18px;
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  min-width: 0;
+  margin: 0;
+  padding: 20px;
+  border-radius: 12px;
+  background: white;
+}
+
+.chart-container h3 {
+  margin-bottom: 16px;
+  color: #222;
+  font-size: 15px;
+}
+
+.chart-container canvas,
+.analytics-card canvas {
+  max-width: 100%;
+}
+
+.analytics-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+}
+
+.analytics-charts .chart-container {
+  width: 100%;
+  height: 330px;
+}
+
+.analytics-charts canvas {
+  max-height: 245px;
+}
+
+.analytics-date {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 15px;
+  border: 1px solid #e8e8e8;
+  border-radius: 9px;
+  background: white;
+  color: #555;
+  font-size: 12px;
+}
+
+.analytics-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.analytics-section-heading h2 {
+  margin-bottom: 6px;
+  color: #222;
+  font-size: 18px;
+}
+
+.analytics-section-heading p {
+  color: #999;
+  font-size: 12px;
+}
+
+/* FUNNEL */
+
+.funnel-section,
+.funnel-container {
+  margin-top: 24px;
+  padding: 24px;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.funnel-section h2 {
+  margin-bottom: 7px;
+  font-size: 17px;
+}
+
+.funnel-section > p {
+  margin-bottom: 22px;
+  color: #999;
+  font-size: 12px;
+}
+
+.funnel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.funnel-card {
+  padding: 20px;
+  border: 1px solid #ededed;
+  border-radius: 11px;
+  background: #fafafa;
+  transition: 0.2s;
+}
+
+.funnel-card:hover {
+  background: #f1f1f1;
+  transform: translateY(-2px);
+}
+
+.funnel-card span {
+  display: block;
+  color: #888;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.funnel-card strong {
+  display: block;
+  margin-top: 10px;
+  color: #171717;
+  font-size: 29px;
+}
+
+.funnel-card small {
+  display: block;
+  margin-top: 7px;
+  color: #999;
+  font-size: 11px;
+}
+
+.funnel-stage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 20px;
+  margin-top: 13px;
+  border-left: 5px solid #222;
+  border-radius: 8px;
+  background: #f3f3f3;
+}
+
+.funnel-stage span {
+  color: #444;
+}
+
+.funnel-stage strong {
+  color: #111;
+  font-size: 21px;
+}
+
+.analytics-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 30px;
+  padding: 18px 0;
+  border-top: 1px solid #e8e8e8;
+  color: #999;
+  font-size: 11px;
+}
+
+/* =========================================
+   20. ADD CLIENT PAGE
+========================================= */
+
+.add-client-layout {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: center;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 30px auto;
+}
+
+.add-client-intro {
+  padding: 25px 10px;
+}
+
+.form-eyebrow {
+  color: #888;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.add-client-intro h2 {
+  margin: 18px 0;
+  color: #171717;
+  font-size: 36px;
+  line-height: 1.2;
+}
+
+.add-client-intro > p {
+  max-width: 360px;
+  margin-bottom: 25px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.intro-detail {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+  color: #444;
+  font-size: 13px;
+}
+
+.intro-icon {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ededed;
+  font-size: 12px;
+}
+
+.add-client-card {
+  padding: 32px;
+  border: 1px solid #e8e8e8;
+  border-radius: 15px;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+.form-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 27px;
+}
+
+.form-card-heading h2 {
+  margin: 8px 0 5px;
+  font-size: 22px;
+}
+
+.form-card-heading p {
+  color: #888;
+  font-size: 12px;
+}
+
+.form-heading-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #171717;
+  color: white;
+  font-size: 22px;
+}
+
+.form-field {
+  margin-bottom: 19px;
+}
+
+.form-field label,
+.add-client-form label {
+  display: block;
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.form-field input,
+.add-client-form input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid #dedede;
+  border-radius: 8px;
+  background: #fafafa;
+  outline: none;
+  font-size: 13px;
+}
+
+.form-field input:focus,
+.add-client-form input:focus {
+  border-color: #333;
+  background: white;
+}
+
+.form-note {
+  display: flex;
+  gap: 9px;
+  margin: 8px 0 20px;
+  color: #777;
+  font-size: 11px;
+}
+
+.add-client-submit,
+.add-client-form button {
+  width: 100%;
+  padding: 14px 17px;
+  border: none;
+  border-radius: 8px;
+  background: #171717;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.add-client-submit:hover,
+.add-client-form button:hover {
+  background: #444;
+  transform: translateY(-1px);
+}
+
+.add-client-submit:disabled,
+.add-client-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.add-client-message {
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+.add-client-form {
+  display: grid;
+  gap: 13px;
+  max-width: 550px;
+  margin-top: 20px;
+}
+
+/* =========================================
+   21. CLIENT PROFILE MODAL
+========================================= */
+
+.client-modal[hidden] {
+  display: none !important;
+}
+
+.client-modal,
+#clientModal:not([hidden]) {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+}
+
+.client-modal-content,
+#clientModal .modal-content {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #eee;
+  border-radius: 15px;
+  background: white;
+  color: #171717;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.18);
+}
+
+.client-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.client-modal-header p {
+  margin-bottom: 6px;
+  color: #777;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.modal-close,
+#closeClientModal {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #eee;
+  color: #222;
+  font-size: 23px;
+}
+
+.profile-avatar,
+#modalAvatar {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 17px;
+  border-radius: 13px;
+  background: #171717;
+  color: white;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.client-profile-details {
+  padding: 22px 0;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+}
+
+.client-profile-details .profile-avatar {
+  margin: 0 auto 12px;
+}
+
+.client-profile-details p {
+  color: #777;
+  font-size: 12px;
+}
+
+.client-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  padding: 22px 0;
+}
+
+.client-info-grid div,
+.client-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.client-info-grid span,
+.client-notes span {
+  color: #888;
+  font-size: 11px;
+}
+
+.client-info-grid strong {
+  overflow-wrap: anywhere;
+  font-size: 13px;
+}
+
+.client-notes {
+  padding: 15px;
+  border-radius: 9px;
+  background: #f5f5f5;
+}
+
+.client-notes p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+#clientModal .modal-content h2 {
+  margin-bottom: 8px;
+  font-size: 22px;
+}
+
+#clientModal .modal-content p {
+  margin: 9px 0;
+  color: #666;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+#clientModal .modal-content hr {
+  margin: 18px 0;
+  border: none;
+  border-top: 1px solid #eee;
+}
+
+/* =========================================
+   22. CONTACT PAGE
+========================================= */
+
+.contact-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  background: #eee;
+}
+
+.contact-container {
+  width: 100%;
+  max-width: 1000px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.contact-info {
+  padding: 50px 40px;
+  background: #171717;
+  color: white;
+}
+
+.contact-tag {
+  color: #bbb;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.contact-info h1 {
+  margin: 25px 0;
+  font-size: 35px;
+  line-height: 1.3;
+}
+
+.contact-info > p {
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.contact-detail {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 30px;
+}
+
+.contact-detail > span {
+  padding: 12px;
+  border-radius: 9px;
+  background: #363636;
+}
+
+.contact-detail p {
+  margin-top: 5px;
+  color: #ccc;
+  font-size: 12px;
+}
+
+.contact-form-box {
+  padding: 45px 38px;
+}
+
+.contact-form-box h2 {
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+
+.contact-form-box > p {
+  margin-bottom: 24px;
+  color: #777;
+  font-size: 13px;
+}
+
+.contact-form-box label {
+  display: block;
+  margin: 17px 0 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.contact-form-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #fafafa;
+  outline: none;
+}
+
+.contact-form-box input:focus {
+  border-color: #171717;
+  background: white;
+}
+
+.contact-form-box button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 23px;
+  border: none;
+  border-radius: 8px;
+  background: #171717;
+  color: white;
+  font-weight: 700;
+}
+
+.contact-form-box button:hover {
+  background: #444;
+}
+
+.contact-form-box button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#contactMessage {
+  margin-top: 14px;
+  font-size: 12px;
+}
+
+/* =========================================
+   23. REMINDERS PAGE
+========================================= */
+
+.reminders-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.reminders-page .main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.reminders-page .page-header {
+  margin-bottom: 28px;
+}
+
+.reminders-page .page-header h1 {
+  margin-bottom: 8px;
+  font-size: 26px;
+}
+
+.reminders-page .page-header p {
+  color: #888;
+  font-size: 13px;
+}
+
+.reminders-page .reminder-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.reminders-page .reminder-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.reminders-page .reminder-card h3 {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.reminders-page .reminder-card h2 {
+  margin: 12px 0 0;
+  color: #171717;
+  font-size: 30px;
+}
+
+.reminders-page .reminders-container {
+  width: 100%;
+  padding: 25px;
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  background: #ffffff;
+}
+
+.reminders-page .reminders-container > h2 {
+  margin: 0 0 22px;
+  font-size: 17px;
+}
+
+.reminders-page #remindersList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reminders-page #remindersList .reminder-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px 22px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #ffffff;
+  transition: all 0.2s ease;
+}
+
+.reminders-page #remindersList .reminder-item:hover {
+  border-color: #cccccc;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.04);
+  transform: translateY(-2px);
+}
+
+.reminders-page #remindersList .reminder-item strong {
+  display: block;
+  margin-bottom: 7px;
+  color: #222222;
+  font-size: 14px;
+}
+
+.reminders-page #remindersList .reminder-item p {
+  margin: 4px 0;
+  color: #888888;
+  font-size: 12px;
+}
+
+.reminders-page #remindersList .reminder-tag {
+  padding: 7px 12px;
+  border-radius: 20px;
+  background: #f1f1f1;
+  color: #333333;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reminders-page #remindersList .reminder-overdue {
+  background: #222222;
+  color: #ffffff;
+}
+
+/* REMINDERS TOOLBAR */
+
+.reminders-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  width: 100%;
+}
+
+.reminders-toolbar input,
+.reminders-toolbar select {
+  height: 44px;
+  padding: 0 15px;
+  border: 1px solid #e5e5e5;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #222222;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.reminders-toolbar input {
+  flex: 1;
+  min-width: 150px;
+}
+
+.reminders-toolbar select {
+  width: 190px;
+  cursor: pointer;
+}
+
+.reminders-toolbar input:focus,
+.reminders-toolbar select:focus {
+  border-color: #222222;
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+}
+
+.reminders-toolbar input::placeholder {
+  color: #999999;
+}
+
+.reminders-toolbar button {
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid #222222;
+  border-radius: 9px;
+  background: #222222;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.reminders-toolbar button:hover {
+  background: #444444;
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   24. ACTIVITY TIMELINE PAGE
+========================================= */
+
+.activity-page {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  align-items: stretch;
+}
+
+.activity-page .main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.activity-page-card {
+  width: 100%;
+  margin-top: 25px;
+  padding: 25px;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: var(--shadow);
+}
+
+.activity-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.activity-page-heading h2 {
+  margin: 0 0 6px;
+  color: #222222;
+  font-size: 17px;
+}
+
+.activity-page-heading p {
+  margin: 0;
+  color: #888888;
+  font-size: 12px;
+}
+
+.activity-page-heading button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #222222;
+  color: #ffffff;
+  font-size: 12px;
+}
+
+.activity-page-heading button:hover {
+  background: #444444;
+}
+
+.activity-page .activity-timeline-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 25px 10px;
+}
+
+.activity-page .activity-item {
+  padding-bottom: 28px;
+}
+
+.activity-page .activity-content {
+  padding: 2px 0;
+}
+
+.activity-page .activity-content h4 {
+  font-size: 14px;
+}
+
+.activity-page .activity-content p {
+  font-size: 12px;
+}
+
+.activity-page .activity-content small {
+  font-size: 11px;
+}
+
+/* =========================================
+   25. RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-content {
+    padding: 25px 22px;
+  }
+}
+
+@media (max-width: 900px) {
+  .analytics-grid,
+  .analytics-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .add-client-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 15px;
+  }
+
+  .add-client-intro {
+    padding: 12px 5px;
+  }
+
+  .add-client-intro h2 {
+    font-size: 30px;
+  }
+
+  .dashboard-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* TABLET AND MOBILE SIDEBAR */
+
+@media (max-width: 760px) {
+  .sidebar {
+    width: 100%;
+    height: auto;
+    max-height: 48vh;
+    min-height: 0;
+    padding: 16px 14px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .brand {
+    margin-bottom: 18px;
+  }
+
+  .sidebar nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .sidebar nav a {
+    padding: 10px;
+    font-size: 12px;
+  }
+
+  .sidebar-bottom {
+    display: none;
+  }
+
+  .main-content,
+  .reminders-page .main-content,
+  .activity-page .main-content {
+    width: 100%;
+    margin-left: 0;
+    margin-top: 260px;
+    padding: 22px 16px;
+  }
+
+  .reminders-page,
+  .activity-page {
+    display: block;
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+  }
+
+  .admin-profile {
+    display: none;
+  }
+
+  .quick-action-list {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info,
+  .contact-form-box {
+    padding: 30px 25px;
+  }
+
+  .reminders-page .reminder-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .reminders-page .reminders-container {
+    padding: 18px;
+  }
+
+  .activity-page-card {
+    padding: 16px;
+  }
+
+  .activity-page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 600px) {
+  .dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .dashboard-header h1,
+  .topbar h1,
+  .analytics-header h1 {
+    font-size: 23px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .stat-card {
+    padding: 14px;
+  }
+
+  .stat-card h2 {
+    font-size: 24px;
+  }
+
+  .section-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .leads-section,
+  .dashboard-mini-card {
+    padding: 16px;
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar input,
+  .toolbar select {
+    width: 100%;
+  }
+
+  .leads-toolbar input {
+    flex-basis: 100%;
+  }
+
+  .funnel-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .funnel-section,
+  .analytics-card {
+    padding: 18px;
+  }
+
+  .chart-container {
+    height: 250px;
+    padding: 10px;
+  }
+
+  .analytics-footer,
+  .dashboard-footer {
+    flex-direction: column;
+  }
+
+  .reminder-item {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .reminders-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .reminders-toolbar input {
+    flex-basis: 100%;
+  }
+
+  .reminders-toolbar select {
+    flex: 1;
+    width: auto;
+  }
+
+  .reminders-page #remindersList .reminder-item {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 15px;
+  }
+
+  .client-modal-content,
+  #clientModal .modal-content {
+    padding: 20px;
+  }
+
+  .client-info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info h1 {
+    font-size: 29px;
+  }
+
+  .login-container {
+    padding: 30px 24px;
+  }
+
+  .reminders-page .main-content,
+  .activity-page .main-content {
+    padding: 22px 15px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reminder-summary {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   LEADFLOW CRM - DARK MODE
+================================= */
+
+body.dark-mode {
+  background: #111111;
+  color: #f1f1f1;
+}
+
+body.dark-mode .main-content {
+  background: #111111;
+}
+
+body.dark-mode .dashboard-header h1,
+body.dark-mode .topbar h1,
+body.dark-mode .analytics-header h1,
+body.dark-mode .section-header h2,
+body.dark-mode .stat-card h2,
+body.dark-mode .analytics-card h2,
+body.dark-mode .activity-item h4 {
+  color: #f1f1f1;
+}
+
+body.dark-mode .dashboard-header p,
+body.dark-mode .topbar p,
+body.dark-mode .analytics-header p,
+body.dark-mode .section-header p {
+  color: #aaaaaa;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .dashboard-mini-card,
+body.dark-mode .leads-section,
+body.dark-mode .analytics-card,
+body.dark-mode .chart-container,
+body.dark-mode .funnel-section,
+body.dark-mode .funnel-container,
+body.dark-mode .add-client-card,
+body.dark-mode .activity-page-card,
+body.dark-mode .reminders-container,
+body.dark-mode .reminder-card {
+  background: #1e1e1e;
+  border-color: #333333;
+  color: #f1f1f1;
+}
+
+body.dark-mode .stat-card p,
+body.dark-mode .stat-card > span,
+body.dark-mode .analytics-card p,
+body.dark-mode .activity-item p,
+body.dark-mode .activity-item small {
+  color: #aaaaaa;
+}
+
+body.dark-mode .quick-action {
+  background: #1e1e1e;
+  border-color: #333333;
+  color: #f1f1f1;
+}
+
+body.dark-mode .quick-action small {
+  color: #aaaaaa;
+}
+
+body.dark-mode .quick-action > span,
+body.dark-mode .reminder-summary > div,
+body.dark-mode .funnel-card,
+body.dark-mode .client-notes {
+  background: #292929;
+  color: #f1f1f1;
+}
+
+body.dark-mode .reminder-summary span,
+body.dark-mode .funnel-card span,
+body.dark-mode .funnel-card small {
+  color: #aaaaaa;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #292929;
+  border-color: #444444;
+  color: #ffffff;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #999999;
+}
+
+body.dark-mode .table-wrapper,
+body.dark-mode .table-container {
+  background: #1e1e1e;
+  border-color: #333333;
+}
+
+body.dark-mode th {
+  background: #292929;
+  color: #cccccc;
+}
+
+body.dark-mode td {
+  border-color: #333333;
+  color: #cccccc;
+}
+
+body.dark-mode td strong {
+  color: #ffffff;
+}
+
+body.dark-mode tbody tr:hover {
+  background: #292929;
+}
+
+body.dark-mode .reminders-page #remindersList .reminder-item {
+  background: #222222;
+  border-color: #383838;
+}
+
+body.dark-mode .reminders-page #remindersList .reminder-item strong,
+body.dark-mode .reminders-page #remindersList .reminder-item p {
+  color: #eeeeee;
+}
+
+body.dark-mode .reminders-page #remindersList .reminder-tag {
+  background: #393939;
+  color: #ffffff;
+}
+
+body.dark-mode .reminders-page #remindersList .reminder-overdue {
+  background: #eeeeee;
+  color: #171717;
+}
+
+body.dark-mode .funnel-stage {
+  background: #292929;
+  border-color: #aaaaaa;
+}
+
+body.dark-mode .funnel-stage span,
+body.dark-mode .funnel-stage strong {
+  color: #ffffff;
+}
+
+body.dark-mode .dashboard-footer,
+body.dark-mode .analytics-footer {
+  border-color: #333333;
+  color: #aaaaaa;
+}
+
+body.dark-mode .activity-page-heading {
+  border-color: #333333;
+}
+
+body.dark-mode .activity-page-heading h2 {
+  color: #ffffff;
+}
+
+body.dark-mode .activity-page-heading p {
+  color: #aaaaaa;
+}
+
+body.dark-mode .activity-icon {
+  border-color: #1e1e1e;
+  background: #ffffff;
+  color: #171717;
+}
+
+body.dark-mode .activity-item {
+  border-left-color: #555555;
+}
+
+body.dark-mode .activity-item:last-child {
+  border-left-color: transparent;
+}
+
+body.dark-mode .growth-indicator span {
+  background: #393939;
+  color: #ffffff;
+}
+
+body.dark-mode .reminder-item {
+  background: #222222;
+  border-color: #393939;
+}
+
+body.dark-mode .reminder-item strong {
+  color: #ffffff;
+}
+
+body.dark-mode .reminder-item p {
+  color: #aaaaaa;
+}
+
+/* =================================
+   DARK MODE - SOFTER COLOURS
+================================= */
+
+body.dark-mode {
+  background: #181b20;
+  color: #f5f6f8;
+}
+
+body.dark-mode .main-content {
+  background: #181b20;
+}
+
+body.dark-mode .stat-card,
+body.dark-mode .dashboard-mini-card,
+body.dark-mode .leads-section,
+body.dark-mode .analytics-card,
+body.dark-mode .chart-container,
+body.dark-mode .funnel-section,
+body.dark-mode .funnel-container,
+body.dark-mode .add-client-card,
+body.dark-mode .activity-page-card,
+body.dark-mode .reminders-container,
+body.dark-mode .reminder-card {
+  background: #252a32;
+  border-color: #3b424d;
+  color: #f5f6f8;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode strong,
+body.dark-mode label,
+body.dark-mode td,
+body.dark-mode th {
+  color: #f5f6f8;
+}
+
+body.dark-mode p,
+body.dark-mode small,
+body.dark-mode span,
+body.dark-mode .stat-card p,
+body.dark-mode .stat-card > span,
+body.dark-mode .activity-item p,
+body.dark-mode .activity-item small,
+body.dark-mode .quick-action small {
+  color: #c2c8d1;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background: #303640;
+  border-color: #515b69;
+  color: #ffffff;
+}
+
+body.dark-mode input::placeholder,
+body.dark-mode textarea::placeholder {
+  color: #b0b8c4;
+}
+
+body.dark-mode .table-wrapper,
+body.dark-mode .table-container {
+  background: #252a32;
+  border-color: #3b424d;
+}
+
+body.dark-mode th {
+  background: #303640;
+}
+
+body.dark-mode td {
+  border-color: #3b424d;
+}
+
+body.dark-mode .quick-action,
+body.dark-mode .funnel-card,
+body.dark-mode .reminder-item,
+body.dark-mode .reminder-summary > div,
+body.dark-mode .client-notes {
+  background: #303640;
+  border-color: #454e5b;
+  color: #f5f6f8;
+}
+
+body.dark-mode .activity-page-heading,
+body.dark-mode .dashboard-footer,
+body.dark-mode .analytics-footer {
+  border-color: #3b424d;
+  color: #c2c8d1;
+}
+
+body.dark-mode .activity-item {
+  border-left-color: #596372;
+}
+
+body.dark-mode .activity-icon {
+  background: #f5f6f8;
+  color: #181b20;
+  border-color: #252a32;
+}
