@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login | LeadFlow CRM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body class="login-body">
+    <div class="login-container">
+      <div class="login-logo">LF</div>
+
+      <h1>Welcome Back!</h1>
+      <p>Login to manage your client leads.</p>
+
+      <form id="loginForm">
+        <label>Username</label>
+        <input
+          type="text"
+          id="username"
+          placeholder="Enter username"
+          required
+        />
+
+        <label>Password</label>
+        <input
+          type="password"
+          id="password"
+          placeholder="Enter password"
+          required
+        />
+
+        <button type="submit">Login to Dashboard</button>
+
+        <p id="message"></p>
+      </form>
+
+      <div class="login-footer">LeadFlow CRM © 2026</div>
+    </div>
+
+    <script src="login.js"></script>
+  </body>
+</html>

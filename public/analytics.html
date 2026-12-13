@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics | LeadFlow CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="dashboard-body">
+
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-logo">LF</span>
+      <span>LeadFlow CRM</span>
+    </div>
+
+    <p class="sidebar-label">WORKSPACE</p>
+
+    <nav>
+      <a href="/dashboard.html">▦ Dashboard</a>
+      <a href="/analytics.html" class="active">▤ Analytics</a>
+      <a href="/add-client.html">＋ Add Client</a>
+      <a href="/leads.html">♙ All Leads</a>
+      <a href="/reminders.html">♧ Follow-up Reminders</a>
+      <a href="/activity.html">◷ Activity Timeline</a>
+      <a href="/settings.html">⚙ Settings</a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <button type="button" id="themeToggle" class="theme-toggle">
+  <span id="themeIcon">☾</span>
+  <span id="themeText">Dark Mode</span>
+</button>
+      <div class="sidebar-user">
+        <div>
+<strong id="sidebarAdminName">Administrator</strong>          <small>CRM Manager</small>
+        </div>
+      </div>
+
+      <button type="button" id="logoutBtn" class="logout-btn">
+        ↪ Logout
+      </button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <!-- PAGE HEADER -->
+
+    <header class="topbar analytics-header">
+      <div>
+        <span class="form-eyebrow">BUSINESS INSIGHTS</span>
+        <h1>Analytics Overview</h1>
+        <p>Track your leads, understand performance and measure growth.</p>
+      </div>
+
+      <div class="analytics-date">
+        <span>◷</span>
+        <span id="analyticsDate">Performance Report</span>
+      </div>
+    </header>
+
+    <!-- LEAD PERFORMANCE -->
+
+    <section class="dashboard-section">
+
+      <div class="analytics-section-heading">
+        <div>
+          <h2>Lead Performance</h2>
+          <p>A visual overview of your customer pipeline.</p>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+
+        <div class="analytics-card">
+          <div class="analytics-card-heading">
+            <div>
+              <span class="card-eyebrow">OVERVIEW</span>
+              <h2>Lead Status Overview</h2>
+              <p>Distribution of leads by status.</p>
+            </div>
+            <span class="analytics-icon">◉</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="leadChart"></canvas>
+          </div>
+        </div>
+
+        <div class="analytics-card">
+          <div class="analytics-card-heading">
+            <div>
+              <span class="card-eyebrow">ACQUISITION</span>
+              <h2>Lead Source Analytics</h2>
+              <p>Where your customers come from.</p>
+            </div>
+            <span class="analytics-icon">↗</span>
+          </div>
+
+          <div class="chart-container">
+            <canvas id="sourceChart"></canvas>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONVERSION FUNNEL -->
+
+    <section class="dashboard-section funnel-section">
+
+      <div class="analytics-section-heading">
+        <div>
+          <h2>Lead Conversion Funnel</h2>
+          <p>Monitor your progress from new enquiries to successful conversions.</p>
+        </div>
+      </div>
+
+      <div class="funnel-grid">
+
+        <div class="funnel-card">
+          <span>01 / NEW LEADS</span>
+          <strong id="funnelNew">0</strong>
+          <small>Fresh enquiries received</small>
+        </div>
+
+        <div class="funnel-card">
+          <span>02 / CONTACTED</span>
+          <strong id="funnelContacted">0</strong>
+          <small>Customers contacted</small>
+        </div>
+
+        <div class="funnel-card">
+          <span>03 / CONVERTED</span>
+          <strong id="funnelConverted">0</strong>
+          <small>Successfully converted</small>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer class="analytics-footer">
+      <span>LeadFlow CRM</span>
+      <span>Business Performance Dashboard</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const dateElement = document.getElementById("analyticsDate");
+    dateElement.textContent = new Date().toLocaleDateString("en-IN", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="/theme.js"></script>
+<script src="/analytics.js"></script>
+</body>
+</html>

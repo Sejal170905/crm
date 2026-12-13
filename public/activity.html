@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Activity Timeline | LeadFlow CRM</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="dashboard-layout activity-page">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-logo">LF</span>
+          <span>LeadFlow CRM</span>
+        </div>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav>
+          <a href="/dashboard.html">▦ Dashboard</a>
+          <a href="/analytics.html">▤ Analytics</a>
+          <a href="/add-client.html">＋ Add Client</a>
+          <a href="/leads.html">♙ All Leads</a>
+          <a href="/reminders.html">♧ Follow-up Reminders</a>
+          <a href="/activity.html" class="active">◷ Activity Timeline</a>
+          <a href="/settings.html">⚙ Settings</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button type="button" id="themeToggle" class="theme-toggle">
+            <span id="themeIcon">☾</span>
+            <span id="themeText">Dark Mode</span>
+          </button>
+          <div class="sidebar-user">
+            <div>
+              <strong id="sidebarAdminName">Administrator</strong>
+              <small>CRM Manager</small>
+            </div>
+          </div>
+
+          <button type="button" id="logoutBtn" class="logout-btn">
+            ↪ Logout
+          </button>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="page-header">
+          <h1>Activity Timeline</h1>
+          <p>Track all client activities and updates.</p>
+        </header>
+
+        <section class="activity-page-card">
+          <div class="activity-page-heading">
+            <div>
+              <h2>Recent Activities</h2>
+              <p>Keep track of what's happening in your CRM.</p>
+            </div>
+
+            <button type="button" id="refreshActivities">↻ Refresh</button>
+          </div>
+
+          <div id="activityList" class="activity-timeline-list">
+            Loading activities...
+          </div>
+        </section>
+      </main>
+    </div>
+    <script src="/theme.js"></script>
+    <script src="/activity.js"></script>
+  </body>
+</html>

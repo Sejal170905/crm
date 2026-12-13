@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | LeadFlow CRM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="contact-body">
+
+  <div class="contact-container">
+
+    <div class="contact-info">
+      <span class="contact-tag">LET'S CONNECT</span>
+
+      <h1>Let's Start a Conversation.</h1>
+
+      <p>
+        Have a project or business inquiry?
+        Fill out the form and our team will get back to you.
+      </p>
+
+      <div class="contact-detail">
+        <span>✉</span>
+        <div>
+          <strong>Email</strong>
+          <p>contact@leadflow.com</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <span>☎</span>
+        <div>
+          <strong>Phone</strong>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-box">
+
+      <h2>Get in Touch</h2>
+      <p>We would love to hear from you.</p>
+
+      <form id="contactForm">
+
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          maxlength="100"
+          required
+        >
+
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          maxlength="254"
+          required
+        >
+
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="Enter your phone number"
+          maxlength="30"
+        >
+
+        <button type="submit" id="submitBtn">
+          Submit Inquiry
+        </button>
+
+        <p id="contactMessage" role="status"></p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+  <script src="contact.js"></script>
+
+</body>
+</html>
